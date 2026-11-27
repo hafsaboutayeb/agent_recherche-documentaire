@@ -33,8 +33,9 @@ def ingest_all_documents():
     # 1. Trouver tous les fichiers compatibles
     files = sorted([
         file_path
-        for file_path in DATA_DIR.iterdir()
+        for file_path in DATA_DIR.rglob("*")
         if file_path.is_file()
+        and file_path.parent != DATA_DIR
         and file_path.suffix.lower() in SUPPORTED_EXTENSIONS
     ])
 
@@ -88,7 +89,9 @@ def ingest_all_documents():
 
     print("\n===== ENREGISTREMENT CHROMADB =====")
 
-    add_documents_to_store(all_chunks)
+    BATCH_SIZE = 500
+    for i in range(0, len(all_chunks), BATCH_SIZE):
+        add_documents_to_store(all_chunks[i:i + BATCH_SIZE])
 
     # 5. Afficher le bilan
     print("\n===== BILAN DE L'INGESTION =====")

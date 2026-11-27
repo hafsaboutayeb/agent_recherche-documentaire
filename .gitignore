@@ -23,3 +23,7 @@ vectorstore/
 # System
 .DS_Store
 Thumbs.db
+
+# Sauvegardes et caches
+vectorstore_backup/
+.pytest_cache/
