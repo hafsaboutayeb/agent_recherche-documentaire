@@ -145,3 +145,22 @@ agent_recherche-documentaire/
 - Index BM25 reconstruit à chaque requête.
 - Pas de tests automatisés (scripts autonomes, pytest ne les collecte pas).
 - Fichier `NIST.CSWP.29.fre.pdf.pdf` (double extension) conservé pour éviter une ré-indexation.
+## Bilan de la version livrée
+
+### Opérationnel (vérifié par exécution)
+- Ingestion récursive de 5 PDF (2 EN, 3 FR) : 213 pages extraites, 257 chunks, 5 sources dans ChromaDB.
+- Recherche hybride (dense + BM25 + RRF) avec reranker BGE : sources pertinentes dans le top 5 pour 7 questions du corpus (FR→FR, EN→EN, FR→EN, EN→FR, multi-documents).
+- Génération OpenAI avec passages numérotés : réponse cohérente sur une question en français (phishing) et sur une question sur le NIST CSF 2.0 dans Streamlit.
+- Interface Streamlit, question en anglais : réponse en anglais avec citations [1] à [5] et 5 sources issues d'ENISA.
+- Interface Streamlit, question hors sujet : message d'abstention affiché.
+
+### Limites
+- Jeu de test très petit (8 questions de recherche, 2 de génération) : ces résultats montrent que le système fonctionne, pas qu'il est performant de manière générale.
+- Recherche croisée FR→EN moins fiable : scores du reranker faibles (max 0,37) et le NIST SP 800-50r1 n'est pas remonté pour la question de formation.
+- Citations demandées par prompt, non vérifiées par le pipeline ; le modèle ne cite pas toujours chaque affirmation.
+- L'interface liste les passages retrouvés, pas seulement ceux cités.
+- En cas d'abstention, l'interface affiche quand même les 5 passages retrouvés, qui ne sont pas pertinents pour la question.
+- Abstention gérée uniquement par le modèle de langage (aucun seuil de score), testée sur une seule question hors sujet.
+- Index BM25 reconstruit à chaque requête.
+- Pas de tests automatisés (scripts autonomes, pytest ne les collecte pas).
+- Fichier `NIST.CSWP.29.fre.pdf.pdf` (double extension) conservé pour éviter une ré-indexation.
