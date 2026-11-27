@@ -127,6 +127,7 @@ agent_recherche-documentaire/
 - Ajouter un seuil de score du reranker pour l'abstention.
 - Mettre en cache l'index BM25.
 - Ajouter des tests automatisés (pytest).
+
 ## Bilan de la version livrée
 
 ### Opérationnel (vérifié par exécution)
@@ -135,12 +136,15 @@ agent_recherche-documentaire/
 - Génération OpenAI avec passages numérotés : réponse cohérente sur une question en français (phishing) et sur une question sur le NIST CSF 2.0 dans Streamlit.
 - Abstention : message d'abstention renvoyé pour une question hors sujet (paella) en pipeline.
 - Interface Streamlit : réponse et 5 sources (document, page, chunk) affichées sans erreur.
+- Interface Streamlit, question en anglais : réponse en anglais avec citations [1] à [5] et 5 sources issues d'ENISA.
+- Interface Streamlit, question hors sujet : message d'abstention affiché.
 
 ### Limites
 - Jeu de test très petit (8 questions de recherche, 2 de génération) : ces résultats montrent que le système fonctionne, pas qu'il est performant de manière générale.
 - Recherche croisée FR→EN moins fiable : scores du reranker faibles (max 0,37) et le NIST SP 800-50r1 n'est pas remonté pour la question de formation.
 - Citations demandées par prompt, non vérifiées par le pipeline ; le modèle ne cite pas toujours chaque affirmation.
 - L'interface liste les passages retrouvés, pas seulement ceux cités.
+- En cas d'abstention, l'interface affiche quand même les 5 passages retrouvés, qui ne sont pas pertinents pour la question.
 - Abstention gérée uniquement par le modèle de langage (aucun seuil de score), testée sur une seule question hors sujet.
 - Index BM25 reconstruit à chaque requête.
 - Pas de tests automatisés (scripts autonomes, pytest ne les collecte pas).
